@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kosárlabda dobó játék</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game" aria-label="Kosárlabdás játék"></canvas>
+
+  <div class="hud" role="presentation">
+    <div class="hud__left">
+      <div class="stat">
+        <div class="stat__label">Pont</div>
+        <div class="stat__value" id="score">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Rekord</div>
+        <div class="stat__value" id="best">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Idő</div>
+        <div class="stat__value" id="time">60.0</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Dobás</div>
+        <div class="stat__value" id="shots">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Pontosság</div>
+        <div class="stat__value" id="acc">0%</div>
+      </div>
+    </div>
+
+    <div class="hud__right">
+      <button class="btn" id="btnNew" type="button">Új játék</button>
+      <button class="btn" id="btnSound" type="button" aria-pressed="true">Hang: be</button>
+      <button class="btn btn--ghost" id="btnHelp" type="button">Súgó</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="modal" id="help" hidden>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <h2 id="helpTitle">Irányítás</h2>
+      <ul>
+        <li>Húzd hátra a labdát (egérrel / ujjal), majd engedd el a dobáshoz.</li>
+        <li>Minél hosszabb a húzás, annál erősebb a dobás.</li>
+        <li>60 másodperc alatt minél több kosár!</li>
+      </ul>
+      <div class="modal__actions">
+        <button class="btn" id="btnCloseHelp" type="button">Oké</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="gameOver" hidden>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="overTitle">
+      <h2 id="overTitle">Vége!</h2>
+      <p class="over__line">Pont: <strong id="overScore">0</strong></p>
+      <p class="over__line">Dobás: <strong id="overShots">0</strong> · Pontosság: <strong id="overAcc">0%</strong></p>
+      <div class="modal__actions">
+        <button class="btn" id="btnRestart" type="button">Újra</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
